@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏨 Hostel Room Management API
+# 🏨 Room Management API
 
 ### *A Scalable, Layered Spring Boot RESTful Backend for Modern Hostel Operations*
 
@@ -29,7 +29,7 @@
 
 ## 📖 About The Project
 
-The **Hostel Room Management API** is a backend service built with **Spring Boot** designed to streamline hostel room administration. Instead of relying on manual spreadsheets or disconnected records, this API provides a centralized, consistent, and extensible RESTful interface to manage room lifecycles—from creation and retrieval to updates and deletion.
+The **Room Management API** is a backend service built with **Spring Boot** designed to streamline hostel room administration. Instead of relying on manual spreadsheets or disconnected records, this API provides a centralized, consistent, and extensible RESTful interface to manage room lifecycles—from creation and retrieval to updates and deletion.
 
 Designed with **clean code principles** and a **strict layered architecture**, the project separates HTTP handling, business logic, data transfer objects (DTOs), persistence, and error handling—making it an ideal foundation for a full-stack hostel management platform or a portfolio-grade Spring Boot microservice.
 
