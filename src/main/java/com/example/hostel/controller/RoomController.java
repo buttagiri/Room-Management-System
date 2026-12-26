@@ -61,7 +61,7 @@ public class RoomController {
             ApiResponse<RoomResponseDTOA> apiResponse = new ApiResponse(true,"Room Fetched Successfully",response);
             return ResponseEntity.ok(apiResponse);
         } else {
-            ApiResponse<RoomResponseDTOA> apiResponse = new ApiResponse(false,"Room didn't Fetched Successfully",response);
+            ApiResponse<RoomResponseDTOA> apiResponse = new ApiResponse(false,"Room not found",response);
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(apiResponse);
         }
     }
