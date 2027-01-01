@@ -1,7 +1,9 @@
 package com.example.hostel.controller;
 
 import com.example.hostel.entity.Room;
+import com.example.hostel.entity.Student;
 import com.example.hostel.service.sinterface.RoomServiceI;
+import com.example.hostel.service.sinterface.StudentServiceI;
 import com.example.hostel.dto.RoomRequestDTO;
 import com.example.hostel.dto.RoomResponseDTO;
 import com.example.hostel.dto.RoomResponseDTOA;
@@ -24,14 +26,18 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.PageRequest;
 import jakarta.validation.Valid;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {
 
     private final RoomServiceI roomServiceI;
+    private final StudentServiceI studentServiceI;
     
-    public RoomController(RoomServiceI roomServiceI) {
+    public RoomController(RoomServiceI roomServiceI, StudentServiceI studentServiceI) {
         this.roomServiceI = roomServiceI;
+        this.studentServiceI = studentServiceI;
     }
 
     @PostMapping
@@ -72,6 +78,13 @@ public class RoomController {
             ApiResponse<RoomResponseDTOA> apiResponse = new ApiResponse(false,"Room not found",response);
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(apiResponse);
         }
+    }
+
+    @GetMapping("/{roomId}/students")
+        public ResponseEntity<ApiResponse<List<Student>>> getStudentsByRoomId(@PathVariable Long roomId) {
+        List<Student> students = studentServiceI.getStudentsByRoomId(roomId);
+        ApiResponse<List<Student>> apiResponse = new ApiResponse<>(true, "Students Fetched Successfully", students);
+        return ResponseEntity.ok(apiResponse);
     }
 
     @PutMapping("/{id}")
