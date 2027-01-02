@@ -71,4 +71,9 @@ public class RoomService implements RoomServiceI{
     public void deleteRoom(Long id) {
         roomRepository.deleteById(id);
     }
+
+    @Override
+    public Long countTotalRooms() {
+        return roomRepository.countTotalRooms();
+    }
 }

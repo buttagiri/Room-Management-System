@@ -12,9 +12,11 @@ import java.util.List;
 public interface StudentServiceI {
 
     StudentResponseDTO createStudent(StudentRequestDTO studentRequestDTO);
-    Page<Student> getAllStudents(Pageable pageable);
+    Page<Student> getAllStudents(String name, Pageable pageable);
     StudentResponseDTO getStudentById(Long id);
     Student updateStudent(Long id, Student updatedStudent);
     void deleteStudent(Long id);
     List<Student> getStudentsByRoomId(Long roomId);
+    Long countStudentsByRoomId(Long roomId);
+    Long countTotalStudents();
 }

@@ -15,5 +15,6 @@ public interface RoomServiceI{
     RoomResponseDTOA getRoomById(Long id);
     Room updateRoom(Long id, Room updatedRoom);
     void deleteRoom(Long id);
+    Long countTotalRooms();
 
 }

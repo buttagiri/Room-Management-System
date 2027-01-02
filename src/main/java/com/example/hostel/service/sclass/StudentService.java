@@ -9,6 +9,7 @@ import com.example.hostel.repository.RoomRepository;
 import com.example.hostel.repository.StudentRepository;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -48,10 +49,14 @@ public class StudentService implements StudentServiceI {
     }
 
     @Override
-    public Page<Student> getAllStudents(Pageable pageable) {
+    public Page<Student> getAllStudents(String name, Pageable pageable) {
+        if (name != null && !name.trim().isEmpty()) {
+            return studentRepository.findByNameStartingWithIgnoreCase(name, pageable);
+        }
         return studentRepository.findAll(pageable);
     }
 
+    @Transactional
     @Override
     public StudentResponseDTO getStudentById(Long id) {
         Optional<Student> student = studentRepository.findById(id);
@@ -93,5 +98,15 @@ public class StudentService implements StudentServiceI {
     @Override
     public List<Student> getStudentsByRoomId(Long roomId) {
         return studentRepository.findByRoomId(roomId);
+    }
+
+    @Override
+    public Long countStudentsByRoomId(Long roomId) {
+        return studentRepository.countStudentsByRoomId(roomId);
+    }
+
+    @Override
+    public Long countTotalStudents() {
+        return studentRepository.countTotalStudents();
     }
 }

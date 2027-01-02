@@ -19,10 +19,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.HttpStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.domain.PageRequest;
 import jakarta.validation.Valid;
 
@@ -40,6 +42,7 @@ public class RoomController {
         this.studentServiceI = studentServiceI;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<ApiResponse<RoomResponseDTO>> createRoom(@Valid @RequestBody RoomRequestDTO roomRequestDTO) {
 
@@ -49,6 +52,7 @@ public class RoomController {
 
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN','USER')")
     @GetMapping
     public ResponseEntity<Page<Room>> getAllRooms(
         @RequestParam(defaultValue = "0") int page,
@@ -67,6 +71,7 @@ public class RoomController {
         return ResponseEntity.ok(rooms);
 }  
 
+    @PreAuthorize("hasAnyRole('ADMIN','USER')")
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<RoomResponseDTOA>> getRoomById(@PathVariable Long id) {
         RoomResponseDTOA response = roomServiceI.getRoomById(id);
@@ -80,21 +85,38 @@ public class RoomController {
         }
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{roomId}/students")
         public ResponseEntity<ApiResponse<List<Student>>> getStudentsByRoomId(@PathVariable Long roomId) {
         List<Student> students = studentServiceI.getStudentsByRoomId(roomId);
         ApiResponse<List<Student>> apiResponse = new ApiResponse<>(true, "Students Fetched Successfully", students);
         return ResponseEntity.ok(apiResponse);
     }
-
+    
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public Room updateRoom(@PathVariable Long id, @RequestBody Room updatedRoom) {
         return roomServiceI.updateRoom(id, updatedRoom);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public String deleteRoom(@PathVariable Long id) {
         roomServiceI.deleteRoom(id);
         return "Room deleted successfully!";
+    }
+
+    @GetMapping("/{roomId}/students/count")
+    public ResponseEntity<ApiResponse<Long>> countStudentsByRoomId(@PathVariable Long roomId){
+        Long count = studentServiceI.countStudentsByRoomId(roomId);
+        ApiResponse<Long> apiResponse = new ApiResponse<>(true, "Student count fetched successfully", count);
+        return ResponseEntity.ok(apiResponse);
+    }
+
+    @GetMapping("/count")
+    public ResponseEntity<ApiResponse<Long>> countTotalRooms() {
+        Long count = roomServiceI.countTotalRooms();
+        ApiResponse<Long> apiResponse = new ApiResponse<>(true, "Total room count fetched successfully", count);
+        return ResponseEntity.ok(apiResponse);
     }
 }

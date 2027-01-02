@@ -37,6 +37,7 @@ public class StudentController {
 
     @GetMapping
     public ResponseEntity<Page<Student>> getAllStudents(
+        @RequestParam(required = false) String name,
         @RequestParam(defaultValue = "0") int page,
         @RequestParam(defaultValue = "10") int size,
         @RequestParam(defaultValue = "id") String sortBy,
@@ -48,7 +49,7 @@ public class StudentController {
 
         Pageable pageable = PageRequest.of(page, size, sort);
 
-        Page<Student> students = studentServiceI.getAllStudents(pageable);
+        Page<Student> students = studentServiceI.getAllStudents(name, pageable);
 
         return ResponseEntity.ok(students);
     }
@@ -81,5 +82,11 @@ public class StudentController {
     public String getMethodName(@RequestParam String param) {
         return "I'm Back";
     }
-    
+
+    @GetMapping("/count")
+    public ResponseEntity<ApiResponse<Long>> countTotalStudents() {
+        Long count = studentServiceI.countTotalStudents();
+        ApiResponse<Long> apiResponse = new ApiResponse<>(true, "Total student count fetched successfully", count);
+        return ResponseEntity.ok(apiResponse);
+    }
 }
